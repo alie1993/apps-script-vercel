@@ -1,33 +1,12 @@
-# Apps Script Wrapper untuk Vercel
+# Portal Administrasi & Supervisi Sekolah (Vercel Redirect)
 
-Project statis ini membungkus Google Apps Script Web App ke dalam `<iframe>` layar penuh sehingga dapat diakses melalui domain Vercel (`*.vercel.app` atau custom domain) tanpa mengubah backend `google.script.run`.
+Project statis ini mengarahkan pengunjung dari domain Vercel ke Google Apps Script Web App menggunakan redirect sementara (`307` via `vercel.json`) agar dapat dibuka dari akun Google/email dan browser mana saja tanpa kendala pemblokiran `<iframe>` atau third-party cookie.
 
-## Cara Deploy ke Vercel via GitHub
+## Cara Kerja
 
-1. Buat repository baru di GitHub (misalnya `apps-script-web`).
-2. Upload atau push seluruh isi folder ini ke repository GitHub tersebut:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit: Apps Script Vercel wrapper"
-   git branch -M main
-   git remote add origin https://github.com/<username>/<repo>.git
-   git push -u origin main
-   ```
-3. Buka [Vercel Dashboard](https://vercel.com/new) dan login.
-4. Klik **Add New... -> Project**, lalu pilih repository GitHub Anda.
-5. Pada bagian **Framework Preset**, biarkan **Other** (karena ini static HTML).
-6. Klik **Deploy**.
+- `vercel.json` mengarahkan seluruh path (`/(.*)`) ke URL `/exec` Google Apps Script dengan `"permanent": false` (HTTP `307`) agar pembaruan URL `/exec` di masa depan tidak tersimpan permanen di cache browser.
+- `index.html` menyediakan fallback meta refresh dan tautan manual.
 
-## Cara Alternatif via Vercel CLI
+## Mengubah URL Tujuan
 
-Jika Anda ingin deploy langsung dari komputer tanpa GitHub:
-```bash
-npx vercel login
-npx vercel --prod
-```
-
-## Catatan Penting
-
-- Pastikan deployment Google Apps Script di sisi Google diatur ke **Who has access: Anyone** dan `HtmlService` mengizinkan embedding (`XFrameOptionsMode.ALLOWALL`) agar halaman tetap tampil di dalam iframe.
-- Jika suatu saat Anda membuat deployment baru di Google Apps Script (URL `/exec` berubah), cukup perbarui atribut `src` pada tag `<iframe>` di `index.html`.
+Jika Anda membuat deployment baru di Google Apps Script dan mendapatkan URL `/exec` baru, perbarui URL tersebut di `vercel.json` dan `index.html`, lalu commit ke branch `main` agar Vercel otomatis melakukan redeploy.

@@ -1,10 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
-  "rewrites": [
+  "redirects": [
     {
       "source": "/(.*)",
-      "destination": "/index.html"
+      "destination": "https://script.google.com/macros/s/AKfycbxSoeNCvsPAoggXNuqCAFl1j3FNHLY0WH6vPbEK17YcYuK9htd-n5UGZYdR19xynV0wrg/exec",
+      "permanent": false
     }
   ]
 }
